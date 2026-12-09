@@ -1,0 +1,17 @@
+{
+  "name": "jp-minimum-wage",
+  "version": "0.1.0",
+  "description": "",
+  "keywords": [
+    "japan",
+    "minimum-wage",
+    "最低賃金"
+  ],
+  "license": "MIT",
+  "author": "jeoja <hello@jeoja.com>",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
