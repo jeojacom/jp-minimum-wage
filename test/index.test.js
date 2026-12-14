@@ -10,8 +10,15 @@ test("returns the new wage on the effective date", () => {
   assert.equal(getMinimumWage(13, "2026-10-01").wage, 1280);
 });
 
-test("returns undefined for an unknown prefecture code", () => {
-  assert.equal(getMinimumWage(99, "2026-10-01"), undefined);
+test("throws TypeError for an unknown prefecture", () => {
+  assert.throws(() => getMinimumWage(99, "2026-10-01"), TypeError);
+  assert.throws(() => getMinimumWage("Seoul", "2026-10-01"), TypeError);
+});
+
+test("accepts prefecture names", () => {
+  for (const input of [13, "東京都", "東京", "Tokyo", "tokyo", " TOKYO "]) {
+    assert.equal(getMinimumWage(input, "2026-10-01").wage, 1280, String(input));
+  }
 });
 
 test("uses today in JST when date is omitted", () => {

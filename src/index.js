@@ -1,12 +1,15 @@
 import { wages } from "./data.js";
+import { findPrefecture } from "./prefectures.js";
 
 // Japan Standard Time is UTC+9
 const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
 
 // Returns the minimum wage in effect for the prefecture on the given date (YYYY-MM-DD)
-export function getMinimumWage(code, date = todayInJst()) {
+export function getMinimumWage(prefecture, date = todayInJst()) {
   assertDate(date);
-  return wages[code]?.findLast((data) => data.startDate <= date);
+  const found = findPrefecture(prefecture);
+  if (!found) throw new TypeError(`Unknown prefecture: ${prefecture}`);
+  return wages[found.code].findLast((data) => data.startDate <= date);
 }
 
 // Returns today's date in Japan time (UTC+9) as YYYY-MM-DD
