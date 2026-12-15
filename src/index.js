@@ -12,6 +12,15 @@ export function getMinimumWage(prefecture, date = todayInJst()) {
   return wages[found.code].findLast((data) => data.startDate <= date);
 }
 
+// Returns true if the hourly wage is at or above the minimum wage on the given date
+export function meetsMinimumWage(hourly, prefecture, date = todayInJst()) {
+  if (!Number.isFinite(hourly))
+    throw new RangeError(`Invalid hourly wage: ${hourly}`);
+  const minimum = getMinimumWage(prefecture, date);
+  if (!minimum) throw new RangeError(`No minimum wage data on ${date}`);
+  return hourly >= minimum.wage;
+}
+
 // Returns today's date in Japan time (UTC+9) as YYYY-MM-DD
 function todayInJst() {
   return new Date(Date.now() + JST_OFFSET_MS).toISOString().slice(0, 10);
