@@ -1,6 +1,6 @@
 import { test, mock } from "node:test";
 import assert from "node:assert/strict";
-import { getMinimumWage } from "../src/index.js";
+import { getMinimumWage, meetsMinimumWage } from "../src/index.js";
 
 test("returns the previous wage on the day before a raise", () => {
   assert.equal(getMinimumWage(13, "2026-09-30").wage, 1226);
@@ -34,4 +34,21 @@ test("throws RangeError for invalid dates", () => {
   for (const date of ["2026-9-30", "2026/10/01", "2026-02-30", "20261001"]) {
     assert.throws(() => getMinimumWage(13, date), RangeError, date);
   }
+});
+
+test("meetsMinimumWage compares against the wage on that date", () => {
+  assert.equal(meetsMinimumWage(1280, "東京都", "2026-10-01"), true);
+  assert.equal(meetsMinimumWage(1279, "東京都", "2026-10-01"), false);
+  assert.equal(meetsMinimumWage(1279, "東京都", "2026-09-30"), true);
+});
+
+test("meetsMinimumWage throws RangeError when it cannot decide", () => {
+  assert.throws(
+    () => meetsMinimumWage(Number.NaN, "東京都", "2026-10-01"),
+    RangeError,
+  );
+  assert.throws(
+    () => meetsMinimumWage(1000, "東京都", "2000-01-01"),
+    RangeError,
+  );
 });
