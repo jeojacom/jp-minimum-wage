@@ -57,6 +57,8 @@ Last updated: 2026-12-11 (covers FY2002 to FY2026)
 | [令和8年度 地域別最低賃金](https://www.mhlw.go.jp/content/11200000/001753404.pdf)                             | Cross-checking FY2026 wages and effective dates |
 
 The original data was converted to JavaScript.
+Industry-specific minimum wages (特定最低賃金) are not included.
+This is not legal advice. Check the official announcements before making payroll decisions.
 
 ## License
 
