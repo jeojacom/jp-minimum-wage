@@ -1,7 +1,7 @@
 {
   "name": "jp-minimum-wage",
   "version": "0.1.0",
-  "description": "",
+  "description": "Japan's regional minimum wages for all 47 prefectures, by date",
   "keywords": [
     "japan",
     "minimum-wage",
@@ -9,8 +9,21 @@
   ],
   "license": "MIT",
   "author": "jeoja <hello@jeoja.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeojacom/jp-minimum-wage.git"
+  },
   "type": "module",
-  "main": "index.js",
+  "exports": {
+    "types": "./src/index.d.ts",
+    "default": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test"
   }
